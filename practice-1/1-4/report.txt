@@ -1,0 +1,39 @@
+=== Задание 1-4, вариант 2: Диагностика процессов ===
+Пользователь: armpe
+Дата: Sat Feb  7 12:20:30 +04 2026
+
+1. Процессы пользователя armpe:
+    PID TTY          TIME CMD
+    289 pts/0    00:00:00 bash
+    333 ?        00:00:00 systemd
+    334 ?        00:00:00 (sd-pam)
+    356 pts/1    00:00:00 bash
+    511 pts/0    00:00:00 script.sh
+    515 pts/0    00:00:00 ps
+
+2. Топ по CPU (top -bn1 | head -20):
+top - 12:20:31 up 31 min,  1 user,  load average: 0.02, 0.02, 0.00
+Tasks:  39 total,   1 running,  38 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  3.3 us,  4.1 sy,  0.0 ni, 91.9 id,  0.8 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  15911.2 total,  15293.3 free,    592.9 used,    222.5 buff/cache     
+MiB Swap:   4096.0 total,   4096.0 free,      0.0 used.  15318.3 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   21788  12148   9204 S   0.0   0.1   0:00.32 systemd
+      2 root      20   0    3120   1920   1920 S   0.0   0.0   0:00.00 init-sy+
+      8 root      20   0    3120   1792   1792 S   0.0   0.0   0:00.00 init
+     41 root      19  -1   42252  15752  14856 S   0.0   0.1   0:00.09 systemd+
+     91 root      20   0   25260   6272   4864 S   0.0   0.0   0:00.11 systemd+
+    112 systemd+  20   0   21460  12416  10368 S   0.0   0.1   0:00.06 systemd+
+    115 systemd+  20   0   91028   7552   6784 S   0.0   0.0   0:00.04 systemd+
+    164 root      20   0    4236   2560   2432 S   0.0   0.0   0:00.00 cron
+    165 message+  20   0    9532   4736   4352 S   0.0   0.0   0:00.03 dbus-da+
+    172 root      20   0   17968   8448   7552 S   0.0   0.1   0:00.03 systemd+
+    174 root      20   0 1756096  12032  10240 S   0.0   0.1   0:00.05 wsl-pro+
+    181 root      20   0    3160   2048   1920 S   0.0   0.0   0:00.00 agetty
+    194 syslog    20   0  222508   5248   4480 S   0.0   0.0   0:00.04 rsyslogd
+
+3. Карта памяти процесса systemd (PID 1):
+PID: 1
+Не удалось прочитать /proc/1/maps
+
